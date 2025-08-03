@@ -1,0 +1,19 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    var CustomerList = ViewBag.CustomerList as List<PRELIM_LAB3.Models.Customer>;
+}
+
+<h2>Customer List</h2>
+<ul>
+    @foreach (var customer in CustomerList)
+    {
+        if (customer is PRELIM_LAB3.Models.VipCustomer vip)
+        {
+            <li>@vip.GetDescription()</li>
+        }
+        else
+        {
+            <li>@customer.GetDescription()</li>
+        }
+    }
+</ul>
